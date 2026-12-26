@@ -1,6 +1,7 @@
 services:
   - type: web
     name: obsidian-auth
+    plan: free
     runtime: docker
     dockerfilePath: ./backend/services/auth/Dockerfile
     dockerContext: ./backend/services/auth
@@ -14,6 +15,7 @@ services:
 
   - type: web
     name: obsidian-chat
+    plan: free
     runtime: docker
     dockerfilePath: ./backend/services/chat/Dockerfile
     dockerContext: ./backend/services/chat
@@ -25,6 +27,7 @@ services:
 
   - type: web
     name: obsidian-agent
+    plan: free
     runtime: docker
     dockerfilePath: ./backend/services/agent/Dockerfile
     dockerContext: ./backend/services/agent
@@ -62,6 +65,7 @@ services:
 
   - type: web
     name: obsidian-billing
+    plan: free
     runtime: docker
     dockerfilePath: ./backend/services/billing/Dockerfile
     dockerContext: ./backend/services/billing
@@ -79,6 +83,7 @@ services:
 
   - type: web
     name: obsidian-gateway
+    plan: free
     runtime: docker
     dockerfilePath: ./backend/gateway/Dockerfile
     dockerContext: ./backend/gateway
