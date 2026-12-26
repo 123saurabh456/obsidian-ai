@@ -1,0 +1,99 @@
+services:
+  - type: web
+    name: obsidian-auth
+    runtime: docker
+    dockerfilePath: ./backend/services/auth/Dockerfile
+    dockerContext: ./backend/services/auth
+    envVars:
+      - key: PORT
+        value: 8001
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+
+  - type: web
+    name: obsidian-chat
+    runtime: docker
+    dockerfilePath: ./backend/services/chat/Dockerfile
+    dockerContext: ./backend/services/chat
+    envVars:
+      - key: PORT
+        value: 8002
+      - key: MONGODB_URI
+        sync: false
+
+  - type: web
+    name: obsidian-agent
+    runtime: docker
+    dockerfilePath: ./backend/services/agent/Dockerfile
+    dockerContext: ./backend/services/agent
+    envVars:
+      - key: PORT
+        value: 8003
+      - key: MONGODB_URI
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: CHAT_SERVICE
+        value: https://obsidian-chat.onrender.com
+      - key: AUTH_SERVICE
+        value: https://obsidian-auth.onrender.com
+      - key: REDIS_URL
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: AWS_REGION
+        value: eu-north-1
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_KEY
+        sync: false
+      - key: AWS_BUCKET_NAME
+        value: obsidian-ai-storage-123saurabh
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        value: https://fc2bbf49-55f2-482d-af58-6addf7ab0745.eu-central-1-0.aws.cloud.qdrant.io
+
+  - type: web
+    name: obsidian-billing
+    runtime: docker
+    dockerfilePath: ./backend/services/billing/Dockerfile
+    dockerContext: ./backend/services/billing
+    envVars:
+      - key: PORT
+        value: 8004
+      - key: MONGODB_URI
+        sync: false
+      - key: AUTH_SERVICE
+        value: https://obsidian-auth.onrender.com
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+
+  - type: web
+    name: obsidian-gateway
+    runtime: docker
+    dockerfilePath: ./backend/gateway/Dockerfile
+    dockerContext: ./backend/gateway
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: AUTH_SERVICE
+        value: https://obsidian-auth.onrender.com
+      - key: CHAT_SERVICE
+        value: https://obsidian-chat.onrender.com
+      - key: AGENT_SERVICE
+        value: https://obsidian-agent.onrender.com
+      - key: BILLING_SERVICE
+        value: https://obsidian-billing.onrender.com
+      - key: FRONTEND_URL
+        value: https://obsidian-ai.vercel.app
+      - key: REDIS_URL
+        sync: false
