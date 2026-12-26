@@ -33,7 +33,7 @@ function MessageBubble({ role, content, images }) {
 
         {images.length > 0 && (
           <div className='flex flex-wrap gap-3 mt-4'>
-            {Array.isArray(images) && images.map((img, i) => (
+            {images.map((img, i) => (
               <img
                 key={i}
                 src={img}

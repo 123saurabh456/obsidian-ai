@@ -50,7 +50,7 @@ function SideBar() {
                 </button>
 
                 <div className='flex-1 overflow-y-auto px-2.5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pt-5'>
-                    {(Array.isArray(conversations) ? conversations : []).map((conv, i) => {
+                    {conversations.map((conv, i) => {
                         const isActive = selectedConversation?._id == conv?._id
                         return (
                             <div
@@ -161,7 +161,7 @@ function SideBar() {
 
 
                 <div className='flex-1 overflow-y-auto px-2.5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
-                    {(Array.isArray(conversations) ? conversations : []).map((conv, i) => {
+                    {conversations?.map((conv, i) => {
                         const isActive = selectedConversation?._id == conv?._id
                         return (
                             <div

@@ -39,9 +39,9 @@ function MessageList() {
       ):
       <div className='space-y-5'>
 
-        {Array.isArray(messages) && messages.map((msg, i) => (
-            <div key={i}>
-               <MessageBubble role={msg?.role} content={msg?.content} images={msg.images || []} />
+        {messages?.map((msg,i)=>(
+            <div>
+               <MessageBubble role={msg?.role} content={msg?.content} images={msg.images || []} /> 
             </div>
         ))}
 
