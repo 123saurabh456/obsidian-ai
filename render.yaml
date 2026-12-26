@@ -3,8 +3,10 @@ services:
     name: obsidian-auth
     plan: free
     runtime: docker
-    dockerfilePath: ./backend/services/auth/Dockerfile
-    dockerContext: ./backend/services/auth
+    repo: https://github.com/123saurabh456/obsidian-ai
+    branch: main
+    rootDir: backend
+    dockerfilePath: ./services/auth/Dockerfile
     envVars:
       - key: PORT
         value: 8001
@@ -17,8 +19,10 @@ services:
     name: obsidian-chat
     plan: free
     runtime: docker
-    dockerfilePath: ./backend/services/chat/Dockerfile
-    dockerContext: ./backend/services/chat
+    repo: https://github.com/123saurabh456/obsidian-ai
+    branch: main
+    rootDir: backend
+    dockerfilePath: ./services/chat/Dockerfile
     envVars:
       - key: PORT
         value: 8002
@@ -29,8 +33,10 @@ services:
     name: obsidian-agent
     plan: free
     runtime: docker
-    dockerfilePath: ./backend/services/agent/Dockerfile
-    dockerContext: ./backend/services/agent
+    repo: https://github.com/123saurabh456/obsidian-ai
+    branch: main
+    rootDir: backend
+    dockerfilePath: ./services/agent/Dockerfile
     envVars:
       - key: PORT
         value: 8003
@@ -67,8 +73,10 @@ services:
     name: obsidian-billing
     plan: free
     runtime: docker
-    dockerfilePath: ./backend/services/billing/Dockerfile
-    dockerContext: ./backend/services/billing
+    repo: https://github.com/123saurabh456/obsidian-ai
+    branch: main
+    rootDir: backend
+    dockerfilePath: ./services/billing/Dockerfile
     envVars:
       - key: PORT
         value: 8004
@@ -85,8 +93,10 @@ services:
     name: obsidian-gateway
     plan: free
     runtime: docker
-    dockerfilePath: ./backend/gateway/Dockerfile
-    dockerContext: ./backend/gateway
+    repo: https://github.com/123saurabh456/obsidian-ai
+    branch: main
+    rootDir: backend
+    dockerfilePath: ./gateway/Dockerfile
     envVars:
       - key: PORT
         value: 8000
