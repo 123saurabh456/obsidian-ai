@@ -31,7 +31,10 @@ function BillingDrawer({ open, onClose }) {
                 }
             }
 
-            const razorpay = new window.Razorpay(options)
+            const razorpay = new window.Razorpay({
+                ...options,
+                currency: options.currency || "INR"
+            })
             razorpay.open()
         } catch (error) {
             console.log(error)
