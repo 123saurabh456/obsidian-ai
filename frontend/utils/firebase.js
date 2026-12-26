@@ -7,11 +7,11 @@ import { getAuth, GoogleAuthProvider} from "firebase/auth";
 // Your web app's Firebase configuration
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: "obsidian-172f9.firebaseapp.com",
-  projectId: "obsidian-172f9",
-  storageBucket: "obsidian-172f9.firebasestorage.app",
-  messagingSenderId: "428104212065",
-  appId: "1:428104212065:web:7948e58a8bb47cda0d1420"
+  authDomain: "obsidian-ai-3e893.firebaseapp.com",
+  projectId: "obsidian-ai-3e893",
+  storageBucket: "obsidian-ai-3e893.firebasestorage.app",
+  messagingSenderId: "27748483104",
+  appId: "1:27748483104:web:0a236171bdc70523cefc45"
 };
 
 // Initialize Firebase
