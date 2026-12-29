@@ -11,10 +11,12 @@ import morgan from "morgan"
 const port =process.env.PORT
 
 const app=express()
+const allowedOrigins = process.env.FRONTEND_URL.split(",").map((o) => o.trim());
+
 app.use(cors({
-    origin:process.env.FRONTEND_URL,
-    credentials:true
-}))
+  origin: allowedOrigins,
+  credentials: true,
+}));
 app.use(morgan("dev"))
 app.use(cookieParser())
 app.use("/api/auth", proxy(process.env.AUTH_SERVICE, {

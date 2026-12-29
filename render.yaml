@@ -109,6 +109,6 @@ services:
       - key: BILLING_SERVICE
         value: https://obsidian-billing.onrender.com
       - key: FRONTEND_URL
-        value: https://obsidian-ai.vercel.app
+        value: https://obsidian-ai.vercel.app,https://obsidian-9999vmuki-123saurabh456s-projects.vercel.app
       - key: REDIS_URL
         sync: false
